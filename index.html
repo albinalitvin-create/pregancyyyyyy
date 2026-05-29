@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Wellness Scan</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+
+    width:100%;
+    height:100vh;
+
+    overflow:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    linear-gradient(to bottom,#fff5fa,#ffd8e8);
+
+    position:relative;
+}
+
+/* BLUR BACKGROUND */
+body::before{
+
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+
+    z-index:0;
+}
+
+/* MAIN CONTAINER */
+.container{
+
+    width:100%;
+    max-width:420px;
+
+    height:100vh;
+
+    position:relative;
+
+    z-index:2;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 20px 20px;
+
+    overflow:hidden;
+}
+
+/* TOP SECTION */
+.top-section{
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+/* TEST WRAPPER */
+.test-wrapper{
+    position:relative;
+}
+
+/* TOP IMAGE */
+.test-image{
+
+    width:300px;
+
+    animation:pulse 2s infinite;
+
+    filter:
+    drop-shadow(
+    0 0 20px rgba(255,75,145,0.45)
+    );
+}
+
+/* TEST LINES */
+.line{
+
+    position:absolute;
+
+    width:28px;
+    height:7px;
+
+    background:#ff4b91;
+
+    border-radius:10px;
+
+    box-shadow:
+    0 0 14px rgba(255,75,145,0.8);
+}
+
+/* FIRST LINE */
+.line1{
+    top:114px;
+    left:138px;
+}
+
+/* SECOND LINE */
+.line2{
+
+    top:114px;
+    left:174px;
+
+    opacity:0;
+
+    transition:0.7s;
+}
+
+.line2.show{
+    opacity:1;
+}
+
+/* CENTER CONTENT */
+.center-content{
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    margin-top:10px;
+
+    z-index:2;
+
+    padding-bottom:180px;
+}
+
+/* LOADER */
+.loading-circle{
+
+    width:110px;
+    height:110px;
+
+    border-radius:50%;
+
+    border:
+    10px solid rgba(255,255,255,0.5);
+
+    border-top:
+    10px solid #ff3f8d;
+
+    animation:
+    spin 1s linear infinite;
+
+    box-shadow:
+    0 0 30px rgba(255,63,141,0.4);
+}
+
+/* LOADING TEXT */
+.loading-text{
+
+    margin-top:22px;
+
+    font-size:22px;
+    font-weight:800;
+
+    color:#444;
+
+    text-align:center;
+
+    line-height:1.4;
+}
+
+/* RESULT */
+.result{
+
+    margin-top:22px;
+
+    font-size:44px;
+    font-weight:900;
+
+    color:#ff2f7d;
+
+    text-align:center;
+
+    opacity:0;
+
+    transform:scale(0.5);
+
+    transition:0.7s;
+}
+
+.result.show{
+    opacity:1;
+    transform:scale(1);
+}
+
+/* BOTTOM IMAGE */
+.bottom-image{
+
+    width:170px;
+
+    position:absolute;
+
+    bottom:0;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    max-width:45vw;
+
+    filter:
+    drop-shadow(
+    0 0 18px rgba(255,120,170,0.3)
+    );
+
+    z-index:1;
+}
+
+/* CONFETTI */
+.confetti{
+
+    position:absolute;
+
+    width:14px;
+    height:14px;
+
+    top:50%;
+    left:50%;
+
+    border-radius:4px;
+
+    animation:
+    explode linear forwards;
+
+    z-index:999;
+}
+
+/* ANIMATIONS */
+
+@keyframes spin{
+
+    100%{
+        transform:rotate(360deg);
+    }
+}
+
+@keyframes pulse{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.03);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+}
+
+@keyframes explode{
+
+    0%{
+
+        transform:
+        translate(0,0)
+        rotate(0deg);
+
+        opacity:1;
+    }
+
+    100%{
+
+        transform:
+        translate(var(--x),var(--y))
+        rotate(720deg);
+
+        opacity:0;
+    }
+}
+
+/* MOBILE */
+@media(max-width:430px){
+
+    .test-image{
+        width:270px;
+    }
+
+    .line1{
+        top:102px;
+        left:124px;
+    }
+
+    .line2{
+        top:102px;
+        left:156px;
+    }
+
+    .loading-text{
+        font-size:20px;
+    }
+
+    .result{
+        font-size:38px;
+    }
+
+    .bottom-image{
+        width:150px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- TOP -->
+    <div class="top-section">
+
+        <div class="test-wrapper">
+
+            <!-- TOP IMAGE -->
+            <img
+            src="https://i.ibb.co/fVpShTNm/Download-premium-png-of-PNG-3-D-positive-pregnancy-test-element-illustration-transparent-background.png"
+            class="test-image"
+            >
+
+            <!-- FIRST LINE -->
+            <div class="line line1"></div>
+
+            <!-- SECOND LINE -->
+            <div
+            class="line line2"
+            id="line2">
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CENTER -->
+    <div class="center-content">
+
+        <!-- LOADER -->
+        <div
+        class="loading-circle"
+        id="loader">
+        </div>
+
+        <!-- TEXT -->
+        <div
+        class="loading-text"
+        id="loadingText">
+
+        Analyzing your wellness status...
+
+        </div>
+
+        <!-- RESULT -->
+        <div
+        class="result"
+        id="resultText">
+
+        Congratulations!
+
+        </div>
+
+    </div>
+
+    <!-- BOTTOM IMAGE -->
+    <img
+    src="https://i.ibb.co/S7m7NhMT/download-80-removebg-preview.png"
+    class="bottom-image"
+    >
+
+</div>
+
+<script>
+
+const loader =
+document.getElementById("loader");
+
+const loadingText =
+document.getElementById("loadingText");
+
+const resultText =
+document.getElementById("resultText");
+
+const line2 =
+document.getElementById("line2");
+
+
+// RESULT AFTER FEW SECONDS
+setTimeout(()=>{
+
+    // SHOW SECOND LINE
+    line2.classList.add("show");
+
+    // HIDE LOADER
+    loader.style.display="none";
+
+    // CHANGE TEXT
+    loadingText.innerHTML =
+    "Result Ready";
+
+    // SHOW RESULT
+    resultText.classList.add("show");
+
+    // START CONFETTI
+    createConfetti();
+
+},4000);
+
+
+// CONFETTI
+function createConfetti(){
+
+    for(let i=0;i<320;i++){
+
+        const confetti =
+        document.createElement("div");
+
+        confetti.classList.add("confetti");
+
+        document.body.appendChild(confetti);
+
+        // RANDOM COLOR
+        confetti.style.background =
+        randomColor();
+
+        // RANDOM SIZE
+        const size =
+        Math.random()*12+6+"px";
+
+        confetti.style.width=size;
+        confetti.style.height=size;
+
+        // RANDOM DIRECTION
+        const x =
+        (Math.random()-0.5)*2600+"px";
+
+        const y =
+        (Math.random()-0.5)*2600+"px";
+
+        confetti.style.setProperty("--x",x);
+        confetti.style.setProperty("--y",y);
+
+        // SPEED
+        confetti.style.animationDuration =
+        Math.random()*2+2+"s";
+
+        // REMOVE
+        setTimeout(()=>{
+            confetti.remove();
+        },5000);
+
+    }
+}
+
+
+// COLORS
+function randomColor(){
+
+    const colors=[
+
+        "#ff2f7d",
+        "#ff7eb3",
+        "#ffd166",
+        "#ffffff",
+        "#7bdff2",
+        "#cdb4db",
+        "#ff8fab",
+        "#ffc8dd"
+
+    ];
+
+    return colors[
+    Math.floor(Math.random()*colors.length)
+    ];
+}
+
+</script>
+
+</body>
+</html>
